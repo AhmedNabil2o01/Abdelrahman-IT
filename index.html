@@ -28,6 +28,10 @@ nav .links a:hover{color:var(--b)}
 .btn,.tools button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:999px;padding:7px 15px;font-size:14px;transition:transform .2s,border-color .2s}
 .tools button:hover{border-color:var(--b);transform:translateY(-2px)}
 .btn.p{background:linear-gradient(120deg,var(--a),var(--b));color:#10102a;font-weight:700;border:0;padding:12px 26px;font-size:16px}
+.cta .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;font-size:16px;font-weight:600;text-align:center}
+.cta .btn:not(.p){border:1.5px solid var(--b);background:transparent}
+.cta .btn:not(.p):hover{background:color-mix(in srgb,var(--b) 18%,transparent)}
+.cta .btn.p:hover{transform:translateY(-2px);filter:brightness(1.08)}
 .btn:focus-visible,.tools button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--b);outline-offset:3px}
 section{padding:96px 6vw;max-width:1180px;margin:auto}
 h1{font-size:clamp(40px,7vw,86px);line-height:1.02;letter-spacing:-2px;font-weight:800}
@@ -38,6 +42,7 @@ h2{font-size:clamp(30px,4.5vw,52px);letter-spacing:-1px;margin-bottom:36px;font-
 .hero .role{color:var(--b);font-weight:600;font-size:19px;margin:18px 0 10px;min-height:30px}
 .hero p.s{color:var(--mut);max-width:52ch;margin-bottom:28px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:480px){.cta{flex-direction:column;align-items:stretch}}
 .photo{justify-self:center;perspective:900px}
 .frame{width:min(320px,70vw);aspect-ratio:1;border-radius:36% 64% 58% 42%/42% 40% 60% 58%;padding:5px;background:conic-gradient(from 0deg,var(--a),var(--b),var(--a));animation:morph 9s ease-in-out infinite;transition:transform .15s}
 .frame>div{width:100%;height:100%;border-radius:inherit;background:radial-gradient(circle at 20% 15%,color-mix(in srgb,var(--a) 45%,transparent),transparent 60%),radial-gradient(circle at 85% 40%,color-mix(in srgb,var(--b) 40%,transparent),transparent 60%),var(--bg2);overflow:hidden;display:grid;place-items:center}
@@ -175,7 +180,7 @@ function setLang(l){
   $$('[data-ph-en]').forEach(e=>e.placeholder=e.dataset['ph'+(l==='en'?'En':'Ar')]);
   $('#lang').textContent=l==='en'?'عربي':'EN';
   document.title=l==='en'?'Abdelrahman Ibrahim | IT Manager & Network Administrator':'عبدالرحمن إبراهيم | مدير تقنية المعلومات ومسؤول شبكات';
-  render();typeIdx=0;typeChar=0;
+  render();typeIdx=0;typeChar=0;del=false;
   try{localStorage.setItem('lang',l)}catch(e){}
 }
 function setTheme(t){document.documentElement.dataset.theme=t;$('#theme').textContent=t==='dark'?'☀':'☾';colorize();try{localStorage.setItem('theme',t)}catch(e){}}
@@ -190,8 +195,8 @@ $$('.rv').forEach(e=>io.observe(e));
 /* typing role */
 let typeIdx=0,typeChar=0,del=false;
 (function type(){const r=ROLES[L==='en'?0:1][typeIdx%3];
-  if(!del){typeChar++;if(typeChar>=r.length){del=true;return setTimeout(type,1600)}}else{typeChar--;if(typeChar<=0){del=false;typeIdx++}}
-  $('#role').textContent=r.slice(0,typeChar)+'|';setTimeout(type,del?30:70)})();
+  if(!del){typeChar++;$('#role').textContent=r.slice(0,typeChar)+'|';if(typeChar>=r.length){del=true;return setTimeout(type,1600)}}else{typeChar--;if(typeChar<=0){del=false;typeIdx++;typeChar=0}$('#role').textContent=r.slice(0,typeChar)+'|'}
+  setTimeout(type,del?30:70)})();
 
 /* tilt photo */
 const fr=$('#frame');
